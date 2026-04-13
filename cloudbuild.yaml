@@ -1,0 +1,17 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t',
+      'us-central1-docker.pkg.dev/gcp-devops-0106/python-app-image/app-image:v1',
+      '.'
+    ]
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'push',
+      'us-central1-docker.pkg.dev/gcp-devops-0106/python-app-image/app-image:v1'
+    ]
+
+options:
+  logging: CLOUD_LOGGING_ONLY
